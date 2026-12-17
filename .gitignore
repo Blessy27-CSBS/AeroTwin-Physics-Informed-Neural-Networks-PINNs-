@@ -1,0 +1,22 @@
+# Python environments
+aerotwin_env/
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Frontend dependencies
+node_modules/
+dist/
+
+# Environment variables
+.env
+
+# Generated outputs
+outputs/*
+!outputs/.gitkeep
