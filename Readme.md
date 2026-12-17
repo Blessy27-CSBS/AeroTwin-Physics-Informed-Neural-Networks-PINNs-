@@ -2,7 +2,7 @@
 
 **Domain:** Industrial Digital Twins & Scientific Machine Learning (SciML)
 
-## 🚀 Project Overview
+##  Project Overview
 
 AeroTwin is a Physics-Informed Digital Twin platform designed to predict thermal stress and heat distribution in aerospace components, particularly next-generation turbine blades.
 
@@ -14,7 +14,7 @@ The model combines limited real-world sensor readings with physics-based constra
 
 The predicted results are then visualized through an interactive WebGL-based digital twin dashboard, helping aerospace engineers analyze thermal behavior and reduce dependence on computationally expensive traditional simulations.
 
-## 🎯 Problem Statement
+##  Problem Statement
 
 Standard Deep Learning approaches require massive amounts of training data to achieve reliable predictions. In aerospace and industrial engineering:
 
@@ -28,7 +28,7 @@ Standard Deep Learning approaches require massive amounts of training data to ac
 
 AeroTwin uses Physics-Informed Neural Networks to combine available sensor data with governing physical equations, enabling physically consistent predictions with reduced dependence on large experimental datasets.
 
-## 🏗️ System Architecture
+##  System Architecture
 
 The AeroTwin platform consists of four major processing stages:
 
@@ -37,7 +37,7 @@ The AeroTwin platform consists of four major processing stages:
 3. **Physics-Based Prediction:** Predict temperature distribution and thermal behavior while minimizing violations of physical laws.
 4. **Digital Twin Visualization:** Display the predicted thermal distribution directly on the 3D turbine blade model.
 
-## 🔑 Key Modules
+##  Key Modules
 
 ### 1. SciML Engine – PyTorch & DeepXDE
 
@@ -61,18 +61,6 @@ Unlike conventional neural networks that optimize only prediction errors, AeroTw
 - PDE Residual Loss – Penalizes violations of governing physical equations.
 - Boundary Condition Loss – Ensures predictions satisfy specified boundary conditions.
 - Initial Condition Loss – Ensures consistency with the initial physical state.
-
-The combined loss function is:
-
-\[
-L_{total} =
-\lambda_d L_{data} +
-\lambda_p L_{PDE} +
-\lambda_b L_{boundary} +
-\lambda_i L_{initial}
-\]
-
-This encourages the neural network to produce predictions that are both data-driven and physically consistent.
 
 **Physical Principles Incorporated:**
 - Conservation of Mass.
@@ -109,23 +97,7 @@ An interactive visualization interface that displays the PINN predictions direct
 
 **Technologies:** React.js, Three.js, WebGL, Plotly.
 
-## 🔄 Workflow
-
-```mermaid
-flowchart TD
-    A[3D Turbine Blade CAD Model] --> B[Geometry Processing & Meshing]
-    C[Real-World Sensor Data] --> D[Data Preprocessing]
-    B --> E[Spatial Coordinates]
-    D --> F[PINN Training]
-    E --> F
-    G[Navier-Stokes & Thermodynamic PDEs] --> H[Physics-Based Loss Functions]
-    H --> F
-    F --> I[Thermal Distribution Prediction]
-    I --> J[Digital Twin Dashboard]
-    J --> K[3D Visualization & Thermal Analysis]
-```
-
-## 🛠️ Technology Stack
+##  Technology Stack
 
 | Component | Technologies |
 |---|---|
@@ -139,7 +111,7 @@ flowchart TD
 | 3D Visualization | Three.js, WebGL |
 | Scientific Visualization | Plotly |
 
-## 📊 Expected Outcomes
+##  Expected Outcomes
 
 - Predict thermal distribution across turbine blade geometries.
 - Generate physically consistent predictions using governing PDEs.
@@ -148,7 +120,7 @@ flowchart TD
 - Visualize engineering predictions through interactive 3D digital twins.
 - Explore opportunities to reduce computational costs compared with conventional CFD workflows.
 
-## 🌍 Real-World Applications
+##  Real-World Applications
 
 - Aerospace turbine blade thermal analysis.
 - Industrial equipment monitoring.
@@ -157,7 +129,7 @@ flowchart TD
 - Engineering simulation and optimization.
 - Digital twin development for industrial systems.
 
-## 🔮 Future Enhancements
+##  Future Enhancements
 
 - Integration with real-time IoT sensor streams.
 - Support for additional physical equations and multiphysics simulations.
@@ -166,7 +138,7 @@ flowchart TD
 - Comparison of PINN predictions against conventional CFD simulation results.
 - Deployment of scalable inference services for industrial applications.
 
-## 👥 Project Goal
+##  Project Goal
 
 The goal of AeroTwin is to bridge the gap between Artificial Intelligence and fundamental engineering physics by developing a scientific machine learning platform that produces reliable, physics-consistent predictions even when real-world experimental data is limited.
 
