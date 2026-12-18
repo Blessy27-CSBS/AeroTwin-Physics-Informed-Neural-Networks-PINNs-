@@ -142,4 +142,46 @@ An interactive visualization interface that displays the PINN predictions direct
 
 The goal of AeroTwin is to bridge the gap between Artificial Intelligence and fundamental engineering physics by developing a scientific machine learning platform that produces reliable, physics-consistent predictions even when real-world experimental data is limited.
 
+
+## Implementation Progress
+
+### Day 1 – Development Environment and Neural Network Foundation
+
+- Configured the Python virtual environment and installed the required scientific computing libraries.
+- Implemented a temperature prediction neural network using PyTorch.
+- Designed a fully connected neural network with three input features (x, y, t), two hidden layers with 32 neurons each, and one temperature output.
+- Generated synthetic temperature data using an analytical solution of the 2D heat equation.
+- Trained the baseline neural network using Mean Squared Error (MSE) and the Adam optimizer.
+
+### Day 2 – Automatic Differentiation and PINN Implementation
+
+- Implemented first-order and second-order derivatives using PyTorch Autograd.
+- Developed a heat-equation residual function based on the 2D heat equation.
+- Generated labelled training data, collocation points, boundary points, and initial-condition points.
+- Implemented a Physics-Informed Neural Network (PINN) by combining data, PDE, boundary, and initial-condition losses.
+- Trained the PINN for 500 epochs using the Adam optimizer.
+- Saved the trained model weights for subsequent evaluation.
+
+### Initial Experimental Results
+
+| Metric | Result |
+|---|---:|
+| PINN training epochs | 500 |
+| Final total loss | 0.019137 |
+| Final PDE loss | 0.004201 |
+| Predicted temperature | 0.383875 |
+| Analytical temperature | 0.390346 |
+| Absolute prediction error | 0.006471 |
+
+**Current Scope:** The implementation uses a simplified two-dimensional heat diffusion problem with synthetic analytical data. It is an initial PINN prototype and has not yet been validated against real turbine-blade measurements or CFD simulations.
+
+### Upcoming Work
+
+- Independent physics validation.
+- Improved PINN training and loss balancing.
+- Temperature distribution visualization.
+- Extension towards three-dimensional heat transfer.
+- Integration with the AeroTwin visualization dashboard.
+
+
 **AeroTwin – Combining Physics, AI, and Digital Twins for Next-Generation Engineering Simulations.**
