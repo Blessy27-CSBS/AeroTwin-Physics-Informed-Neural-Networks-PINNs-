@@ -131,12 +131,9 @@ for epoch in range(epochs):
         initial_temperature
     )
 
-    boundary_weight = 5.0
-
     total_loss = (
         loss_data
         + loss_pde
-        + boundary_weight * loss_boundary
         + loss_initial
     )
 
