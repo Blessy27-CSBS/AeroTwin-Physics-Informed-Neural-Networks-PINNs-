@@ -1,7 +1,8 @@
 import torch
 import torch.nn as nn
 import torch.optim as optim
-
+import csv
+from pathlib import Path
 from backend.models.temperature_network import TemperatureNetwork
 from backend.physics.heat_equation import calculate_heat_residual
 from backend.config import (
@@ -107,9 +108,10 @@ optimizer = optim.Adam(
     lr=LEARNING_RATE
 )
 
-
 # Training
 epochs = EPOCHS
+
+loss_history = []
 
 for epoch in range(epochs):
 
@@ -159,6 +161,15 @@ for epoch in range(epochs):
     total_loss.backward()
 
     optimizer.step()
+    # Store losses for this epoch
+    loss_history.append({
+        "epoch": epoch + 1,
+        "total_loss": total_loss.item(),
+        "data_loss": loss_data.item(),
+        "pde_loss": loss_pde.item(),
+        "boundary_loss": loss_boundary.item(),
+        "initial_loss": loss_initial.item()
+    })
 
     if (epoch + 1) % 50 == 0:
 
@@ -188,6 +199,21 @@ print(
     abs(prediction.item() - actual.item())
 )
 
+# Save training loss history
+output_dir = Path("outputs")
+output_dir.mkdir(parents=True, exist_ok=True)
+
+loss_file = output_dir / "training_loss_history.csv"
+
+with open(loss_file, "w", newline="") as file:
+    writer = csv.DictWriter(
+        file,
+        fieldnames=loss_history[0].keys()
+    )
+    writer.writeheader()
+    writer.writerows(loss_history)
+
+print("\nLoss history saved to:", loss_file)
 
 # Save trained PINN
 torch.save(
