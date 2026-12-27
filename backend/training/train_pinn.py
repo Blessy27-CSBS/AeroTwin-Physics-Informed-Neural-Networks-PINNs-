@@ -1,23 +1,33 @@
-
 import torch
 import torch.nn as nn
 import torch.optim as optim
 
 from backend.models.temperature_network import TemperatureNetwork
 from backend.physics.heat_equation import calculate_heat_residual
+from backend.config import (
+    ALPHA,
+    N_DATA,
+    N_COLLOCATION,
+    N_BOUNDARY,
+    N_INITIAL,
+    EPOCHS,
+    LEARNING_RATE,
+    RANDOM_SEED,
+    MODEL_PATH,
+)
 
 
 # Reproducible experiments
-torch.manual_seed(42)
+torch.manual_seed(RANDOM_SEED)
 
 # Thermal diffusivity
-alpha = 0.1
+alpha = ALPHA
 
 # Number of training points
-N_data = 500
-N_collocation = 1000
-N_boundary = 256
-N_initial = 256
+N_data = N_DATA
+N_collocation = N_COLLOCATION
+N_boundary = N_BOUNDARY
+N_initial = N_INITIAL
 
 
 # Analytical temperature solution
@@ -86,15 +96,20 @@ initial_temperature = exact_temperature(initial_points)
 # Create PINN model
 model = TemperatureNetwork()
 
+
 # Loss function
 mse = nn.MSELoss()
 
+
 # Optimizer
-optimizer = optim.Adam(model.parameters(), lr=0.001)
+optimizer = optim.Adam(
+    model.parameters(),
+    lr=LEARNING_RATE
+)
 
 
 # Training
-epochs = 500
+epochs = EPOCHS
 
 for epoch in range(epochs):
 
@@ -131,6 +146,7 @@ for epoch in range(epochs):
         initial_temperature
     )
 
+    # Total loss
     total_loss = (
         loss_data
         + loss_pde
@@ -167,13 +183,16 @@ with torch.no_grad():
 
 print("\nPINN Prediction:", prediction.item())
 print("Analytical Temperature:", actual.item())
-print("Absolute Error:", abs(prediction.item() - actual.item()))
+print(
+    "Absolute Error:",
+    abs(prediction.item() - actual.item())
+)
 
 
 # Save trained PINN
 torch.save(
     model.state_dict(),
-    "outputs/pinn_temperature_model.pth"
+    MODEL_PATH
 )
 
 print("\nPINN training completed and model saved!")
